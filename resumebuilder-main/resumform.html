@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+        }
+
+        /* Full Container */
+        .full {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            min-height: 100vh;
+        }
+
+        /* Left Section Styling */
+        .left {
+            background-color: #014f4f;
+            color: white;
+            width: 25%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .left h2 {
+            font-size: 28px;
+            margin-top: 15px;
+        }
+
+        .left img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+        }
+
+        /* Section Styling */
+        .left .section {
+            text-align: center;
+        }
+
+        .left h3 {
+            font-size: 20px;
+            border-bottom: 1px solid #6ddccf;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .left ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .left ul li {
+            margin: 5px 0;
+        }
+
+        /* Right Section Styling */
+        .right {
+            width: 65%;
+            padding: 30px;
+            background-color: #ffffff;
+            color: #333;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-left: 20px;
+        }
+
+        .right h1 {
+            text-align: center;
+            color: #014f4f;
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .right h2 {
+            color: #014f4f;
+            font-size: 24px;
+            margin-top: 10px;
+            border-bottom: 2px solid #6ddccf;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .right p {
+            line-height: 1.6;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #014f4f;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        /* Form Container Styles */
+        .form-container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            margin: 20px auto;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: #014f4f;
+        }
+
+        /* Input Styles */
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            transition: border 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border: 1px solid #6ddccf;
+            outline: none;
+        }
+
+        /* Button Styles */
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #014f4f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #013b3b;
+            transform: scale(1.05);
+        }
+
+        /* Education, Certificate, Project, Workshop Entry Styles */
+        .edu-entry, .cert-entry, .work-entry, .proj-entry {
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        .edu-entry:hover, .cert-entry:hover, .work-entry:hover, .proj-entry:hover {
+            border-color: #6ddccf;
+        }
+
+        /* Additional Button Styles */
+        #addEducation, #addCertificate, #addProject, #addWorkshop {
+            background-color: #6ddccf;
+        }
+
+        #addEducation:hover, #addCertificate:hover, #addProject:hover, #addWorkshop:hover {
+            background-color: #55c2b3;
+        }
+
+        /* Print Button */
+        #printCV {
+            background-color: #f39c12;
+        }
+
+        #printCV:hover {
+            background-color: #e67e22;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .full {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .left, .right {
+                width: 90%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Resume Form -->
+    <div class="form-container">
+        <h2>Resume Generator</h2>
+        <form id="resumeForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+
+            <label for="phone">Mobile No:</label>
+            <input type="tel" id="phone" required>
+
+            <label for="languages">Languages (comma separated):</label>
+            <input type="text" id="languages" required>
+
+            <label for="hobbies">Hobbies (comma separated):</label>
+            <input type="text" id="hobbies" required>
+
+            <label for="strengths">Strengths (comma separated):</label>
+            <input type="text" id="strengths" required>
+
+            <label for="summary">Summary:</label>
+            <textarea id="summary" required></textarea>
+
+            <h3>Education</h3>
+            <div id="education">
+                <div class="edu-entry">
+                    <input type="text" placeholder="College/School" class="college" required>
+                    <input type="text" placeholder="Year of Study" class="year" required>
+                    <input type="text" placeholder="Percentage/CGPA" class="percentage" required>
+                </div>
+            </div>
+            <button type="button" id="addEducation">Add Education</button>
+
+            <h3>Certificates</h3>
+            <div id="certificates">
+                <div class="cert-entry">
+                    <input type="text" placeholder="Certificate Name" class="certificate" required>
+                    <input type="text" placeholder="Institution" class="certInstitution" required>
+                </div>
+            </div>
+            <button type="button" id="addCertificate">Add Certificate</button>
+
+            <h3>Projects</h3>
+            <div id="projectsList">
+                <div class="proj-entry">
+                    <input type="text" placeholder="Project Title" class="projectTitle" required>
+                    <input type="text" placeholder="Project Description" class="projectDesc" required>
+                </div>
+            </div>
+            <button type="button" id="addProject">Add Project</button>
+
+            <h3>Workshops</h3>
+            <div id="workshopsList">
+                <div class="work-entry">
+                    <input type="text" placeholder="Workshop Title" class="workshopTitle" required>
+                    <input type="text" placeholder="Mode of Study" class="workshopMode" required>
+                </div>
+            </div>
+            <button type="button" id="addWorkshop">Add Workshop</button>
+
+            <h3>Skills (comma separated):</h3>
+            <input type="text" id="skills" required>
+
+            <button type="submit">Generate CV</button>
+            
+        </form>
+    </div>
+
+    <!-- Resume Display -->
+    <div class="full" id="resume" style="display: none;">
+        <div class="left">
+            <img src="profile.jpg" alt="Profile Picture">
+            <h2 id="resumeName"></h2>
+            <div class="section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: <span id="resumeEmail"></span></li>
+                    <li>Mobile: <span id="resumePhone"></span></li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3>Languages</h3>
+                <ul>
+                    <li id="resumeLanguages"></li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3>Hobbies</h3>
+                <ul>
+                    <li id="resumeHobbies"></li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3>Strengths</h3>
+                <ul>
+                    <li id="resumeStrengths"></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="right">
+            <h1>Chettinad College</h1>
+            <h2>Summary</h2>
+            <p id="resumeSummary"></p>
+
+            <h2>Education</h2>
+            <table id="resumeEducation">
+                <thead>
+                    <tr>
+                        <th>College/School</th>
+                        <th>Year</th>
+                        <th>Percentage/CGPA</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <h2>Certificates</h2>
+            <table id="resumeCertificates">
+                <thead>
+                    <tr>
+                        <th>Certificate Name</th>
+                        <th>Institution</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <h2>Projects</h2>
+            <table id="resumeProjects">
+                <thead>
+                    <tr>
+                        <th>Project Title</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <h2>Workshops</h2>
+            <table id="resumeWorkshops">
+                <thead>
+                    <tr>
+                        <th>Workshop Title</th>
+                        <th>Mode of Study</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <h2>Skills</h2>
+            <p id="resumeSkills"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('addEducation').addEventListener('click', function() {
+            const educationDiv = document.createElement('div');
+            educationDiv.className = 'edu-entry';
+            educationDiv.innerHTML = `
+                <input type="text" placeholder="College/School" class="college" required>
+                <input type="text" placeholder="Year of Study" class="year" required>
+                <input type="text" placeholder="Percentage/CGPA" class="percentage" required>
+            `;
+            document.getElementById('education').appendChild(educationDiv);
+        });
+
+        document.getElementById('addCertificate').addEventListener('click', function() {
+            const certDiv = document.createElement('div');
+            certDiv.className = 'cert-entry';
+            certDiv.innerHTML = `
+                <input type="text" placeholder="Certificate Name" class="certificate" required>
+                <input type="text" placeholder="Institution" class="certInstitution" required>
+            `;
+            document.getElementById('certificates').appendChild(certDiv);
+        });
+
+        document.getElementById('addProject').addEventListener('click', function() {
+            const projDiv = document.createElement('div');
+            projDiv.className = 'proj-entry';
+            projDiv.innerHTML = `
+                <input type="text" placeholder="Project Title" class="projectTitle" required>
+                <input type="text" placeholder="Project Description" class="projectDesc" required>
+            `;
+            document.getElementById('projectsList').appendChild(projDiv);
+        });
+
+        document.getElementById('addWorkshop').addEventListener('click', function() {
+            const workDiv = document.createElement('div');
+            workDiv.className = 'work-entry';
+            workDiv.innerHTML = `
+                <input type="text" placeholder="Workshop Title" class="workshopTitle" required>
+                <input type="text" placeholder="Mode of Study" class="workshopMode" required>
+            `;
+            document.getElementById('workshopsList').appendChild(workDiv);
+        });
+
+        document.getElementById('resumeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            document.getElementById('resumeName').innerText = document.getElementById('name').value;
+            document.getElementById('resumeEmail').innerText = document.getElementById('email').value;
+            document.getElementById('resumePhone').innerText = document.getElementById('phone').value;
+            document.getElementById('resumeSummary').innerText = document.getElementById('summary').value;
+            document.getElementById('resumeSkills').innerText = document.getElementById('skills').value;
+
+            const languages = document.getElementById('languages').value.split(',').map(lang => lang.trim());
+            document.getElementById('resumeLanguages').innerText = languages.join(', ');
+
+            const hobbies = document.getElementById('hobbies').value.split(',').map(hobby => hobby.trim());
+            document.getElementById('resumeHobbies').innerText = hobbies.join(', ');
+
+            const strengths = document.getElementById('strengths').value.split(',').map(strength => strength.trim());
+            document.getElementById('resumeStrengths').innerText = strengths.join(', ');
+
+            // Populate Education
+            const educationTableBody = document.querySelector('#resumeEducation tbody');
+            educationTableBody.innerHTML = '';
+            const educationEntries = document.querySelectorAll('.edu-entry');
+            educationEntries.forEach(entry => {
+                const college = entry.querySelector('.college').value;
+                const year = entry.querySelector('.year').value;
+                const percentage = entry.querySelector('.percentage').value;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${college}</td><td>${year}</td><td>${percentage}</td>`;
+                educationTableBody.appendChild(row);
+            });
+
+            // Populate Certificates
+            const certificatesTableBody = document.querySelector('#resumeCertificates tbody');
+            certificatesTableBody.innerHTML = '';
+            const certificateEntries = document.querySelectorAll('.cert-entry');
+            certificateEntries.forEach(entry => {
+                const certificate = entry.querySelector('.certificate').value;
+                const institution = entry.querySelector('.certInstitution').value;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${certificate}</td><td>${institution}</td>`;
+                certificatesTableBody.appendChild(row);
+            });
+
+            // Populate Projects
+            const projectsTableBody = document.querySelector('#resumeProjects tbody');
+            projectsTableBody.innerHTML = '';
+            const projectEntries = document.querySelectorAll('.proj-entry');
+            projectEntries.forEach(entry => {
+                const title = entry.querySelector('.projectTitle').value;
+                const description = entry.querySelector('.projectDesc').value;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${title}</td><td>${description}</td>`;
+                projectsTableBody.appendChild(row);
+            });
+
+            // Populate Workshops
+            const workshopsTableBody = document.querySelector('#resumeWorkshops tbody');
+            workshopsTableBody.innerHTML = '';
+            const workshopEntries = document.querySelectorAll('.work-entry');
+            workshopEntries.forEach(entry => {
+                const title = entry.querySelector('.workshopTitle').value;
+                const mode = entry.querySelector('.workshopMode').value;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${title}</td><td>${mode}</td>`;
+                workshopsTableBody.appendChild(row);
+            });
+
+            // Show the resume
+            document.getElementById('resume').style.display = 'flex';
+        });
+
+        // Print CV Functionality
+        
+        
+    </script>
+</body>
+</html>
